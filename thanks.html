@@ -12,8 +12,8 @@
     <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
     <!-- Yandex Metrika 113686700 (src/metrika.js, 26.10.2026): the tag is in the HTML itself so
          robots that run no JS (the Yandex Business ad subscription) find the counter. Only the
-         ym stub and the script, no ym(…, "init"): nothing is sent before «Принять», then the
-         app starts the counter with this same script. -->
+         ym stub and the script, no ym(…, "init"): init comes from the script at the end of the
+         page (since 24.11.2026 unless the visitor chose «Отказаться»). -->
     <script>window.ym=window.ym||function(){(window.ym.a=window.ym.a||[]).push(arguments)};window.ym.l=1*new Date();</script>
     <script async src="https://mc.yandex.ru/metrika/tag.js?id=113686700"></script>
     <style>
@@ -57,16 +57,16 @@
         <a class="not-found__back" href="./">Вернуться на&nbsp;главную</a>
       </div>
     </main>
-    <!-- Yandex Metrika (src/metrika.js, 20.10.2026): this page has no cookie banner, so the
-         counter starts only when the visitor already pressed «Принять» on the site (the same
-         localStorage record) and only on med808.ru. The counter id is put in by
+    <!-- Yandex Metrika (src/metrika.js, 20.10.2026): this page has no cookie banner. Since
+         24.11.2026 (Ilya, «как у всех») the counter starts unless the visitor chose «Отказаться»
+         on the site (the same localStorage record), and only on med808.ru. The counter id is put in by
          scripts/finalize-beget.mjs. The visit itself is the «thanks.html» URL goal. -->
     <script>
       (function () {
         var id = 113686700;
         var consent = null;
         try { consent = JSON.parse(localStorage.getItem("cookieConsent") || "null"); } catch (error) { return; }
-        if (!id || !consent || consent.version !== 1 || consent.analytics !== true) return;
+        if (!id || (consent && consent.version === 1 && consent.analytics === false)) return;
         if (location.hostname !== "med808.ru" && location.hostname !== "www.med808.ru") return;
         // The stub and tag.js are in <head> above (26.10.2026); only init is up to consent.
         window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
